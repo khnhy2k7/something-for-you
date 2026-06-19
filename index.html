@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Note For You</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fdf6f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            color: #5a4b4b;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            height: 600px;
+            background: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(223, 190, 190, 0.3);
+            position: relative;
+            overflow: hidden;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .btn {
+            background-color: #ffb3ba;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 179, 186, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+            outline: none;
+            z-index: 10;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #ffa2ac;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background-color: #d9d9d9;
+            color: #5a4b4b;
+            box-shadow: 0 5px 15px rgba(180, 180, 180, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #cccccc;
+        }
+
+        #screen-start {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            width: 100%;
+        }
+
+        .bunny-container {
+            position: relative;
+            width: 150px;
+            height: 180px;
+            margin-bottom: 30px;
+        }
+
+        .bunny-ears {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 25px;
+        }
+
+        .ear {
+            width: 24px;
+            height: 65px;
+            background: #f7e1e1;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            position: relative;
+        }
+        
+        .ear::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 5px;
+            width: 14px;
+            height: 45px;
+            background: #ffb3ba;
+            border-radius: 50%;
+        }
+
+        .bunny-head {
+            position: absolute;
+            top: 50px;
+            left: 25px;
+            width: 100px;
+            height: 85px;
+            background: #f7e1e1;
+            border-radius: 50% 50% 45% 45%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bunny-eyes {
+            position: absolute;
+            top: 35px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 28px;
+        }
+
+        .eye {
+            width: 8px;
+            height: 8px;
+            background: #4a3f3f;
+            border-radius: 50%;
+        }
+
+        .bunny-nose {
+            position: absolute;
+            top: 42px;
+            width: 8px;
+            height: 6px;
+            background: #ff9aa2;
+            border-radius: 50%;
+        }
+
+        .bunny-cheeks {
+            position: absolute;
+            top: 44px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 15px;
+        }
+
+        .cheek {
+            width: 12px;
+            height: 8px;
+            background: #ffb3ba;
+            opacity: 0.6;
+            border-radius: 50%;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 15px;
+            left: 30px;
+            width: 90px;
+            height: 60px;
+            background: #fff;
+            border: 2px solid #ffb3ba;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .letter::before {
+            content: '❤';
+            color: #ff6b6b;
+            font-size: 1.2rem;
+        }
+
+        .bunny-paws {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 3;
+        }
+
+        .paw {
+            width: 16px;
+            height: 16px;
+            background: #f7e1e1;
+            border-radius: 50%;
+        }
+
+        #screen-loading {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            width: 100%;
+        }
+
+        .garden {
+            position: relative;
+            width: 200px;
+            height: 150px;
+            margin-bottom: 20px;
+        }
+
+        .flower {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stem {
+            width: 4px;
+            height: 0;
+            background: #b5e2b9;
+            border-radius: 2px;
+            animation: growStem 2s forwards ease-in-out;
+        }
+
+        .blossom {
+            width: 0;
+            height: 0;
+            position: relative;
+            opacity: 0;
+            animation: bloom 1.5s 1.8s forwards ease-out;
+        }
+
+        .center {
+            width: 20px;
+            height: 20px;
+            background: #fff3cd;
+            border-radius: 50%;
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            z-index: 2;
+        }
+
+        .petal {
+            position: absolute;
+            background: #ffb3ba;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+        }
+
+        .p1 { top: -22px; left: -11px; }
+        .p2 { top: -11px; left: 0; }
+        .p3 { top: 0; left: -11px; }
+        .p4 { top: -11px; left: -22px; }
+
+        @keyframes growStem { to { height: 70px; } }
+        @keyframes bloom { to { width: 20px; height: 20px; opacity: 1; } }
+
+        .loading-text {
+            font-size: 1.1rem;
+            color: #8c7b7b;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        #next-trigger-btn {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            pointer-events: none;
+        }
+
+        #next-trigger-btn.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        #screen-note {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            width: 100%;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .note-card {
+            background: #fff9f9;
+            border-left: 4px solid #ffb3ba;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: inset 0 0 10px rgba(255, 179, 186, 0.1);
+            text-align: left;
+            line-height: 1.5;
+            color: #615252;
+            font-size: 0.92rem;
+            margin-bottom: 15px;
+        }
+
+        .note-card p {
+            margin-bottom: 8px;
+        }
+
+        .note-card p:last-child {
+            margin-bottom: 0;
+            text-align: right;
+            font-weight: 600;
+            color: #ff9aa2;
+        }
+
+        #screen-kitten {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            width: 100%;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .kitten-img {
+            width: 220px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: #615252;
+            font-weight: 600;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div id="screen-start">
+            <div class="bunny-container">
+                <div class="bunny-ears">
+                    <div class="ear"></div>
+                    <div class="ear"></div>
+                </div>
+                <div class="bunny-head">
+                    <div class="bunny-eyes">
+                        <div class="eye"></div>
+                        <div class="eye"></div>
+                    </div>
+                    <div class="bunny-nose"></div>
+                    <div class="bunny-cheeks">
+                        <div class="cheek"></div>
+                        <div class="cheek"></div>
+                    </div>
+                </div>
+                <div class="letter"></div>
+                <div class="bunny-paws">
+                    <div class="paw"></div>
+                    <div class="paw"></div>
+                </div>
+            </div>
+            <button class="btn" onclick="startLoading()">Open</button>
+        </div>
+
+        <div id="screen-loading">
+            <div class="garden">
+                <div class="flower">
+                    <div class="blossom">
+                        <div class="center"></div>
+                        <div class="petal p1"></div>
+                        <div class="petal p2"></div>
+                        <div class="petal p3"></div>
+                        <div class="petal p4"></div>
+                    </div>
+                    <div class="stem"></div>
+                </div>
+            </div>
+            <div class="loading-text" id="loading-status">there's sm more of us to bloom yet 😚...</div>
+            <button class="btn" id="next-trigger-btn" onclick="showNote()">View Note</button>
+        </div>
+
+        <div id="screen-note">
+            <div class="note-card">
+                <p>hey there love<3</p>
+                <p>this is just a sweet little reminder of how much you mean to me. sometimes things get a bit clumsy, or words don't come out quite right, but the love in my heart is always in the right place when it comes to you.</p>
+                <p>I love you and when i say i love you more, i dont mean i love you more than how much you love me, i mean i love you more than the bad days ahead of us. i love you more than any fight we will ever have. i love you more than the distance between us. i love you the most and thank you for always being so patient and understanding with me. i'm so grateful for us.</p>
+                <p>— Khaulah ❤</p>
+            </div>
+            <button class="btn" onclick="showKitten()">Next</button>
+        </div>
+
+        <div id="screen-kitten">
+            <img src="heartyy.jpg" alt="Cute kitten holding a heart" class="kitten-img">
+            
+            <div class="question-text" id="kitten-text">Accept my heart?</div>
+            
+            <div class="button-group" id="kitten-buttons">
+                <button class="btn" onclick="acceptHeart()">Yes</button>
+                <button class="btn btn-secondary" id="no-btn" onclick="rejectHeart()">No</button>
+            </div>
+
+            <button class="btn" id="restart-btn" style="display: none; margin-top: 15px;" onclick="restartApp()">Go Back to Start</button>
+        </div>
+
+    </div>
+
+    <script>
+        function startLoading() {
+            document.getElementById('screen-start').style.display = 'none';
+            document.getElementById('screen-loading').style.display = 'flex';
+
+            setTimeout(() => {
+                document.getElementById('loading-status').innerText = 'Ready hehe';
+                document.getElementById('next-trigger-btn').classList.add('visible');
+            }, 3500);
+        }
+
+        function showNote() {
+            document.getElementById('screen-loading').style.display = 'none';
+            document.getElementById('screen-note').style.display = 'flex';
+        }
+
+        function showKitten() {
+            document.getElementById('screen-note').style.display = 'none';
+            document.getElementById('screen-kitten').style.display = 'flex';
+        }
+
+        function rejectHeart() {
+            const noBtn = document.getElementById('no-btn');
+            noBtn.innerText = "but u do alr have my heart! 🥺";
+            alert("Not possible! Try clicking Yes instead 💖");
+        }
+
+        function acceptHeart() {
+            document.getElementById('kitten-text').innerText = "Yay! ❤️";
+            document.getElementById('kitten-buttons').style.display = 'none';
+            document.getElementById('restart-btn').style.display = 'inline-block';
+        }
+
+        function restartApp() {
+            document.getElementById('screen-kitten').style.display = 'none';
+            document.getElementById('screen-start').style.display = 'flex';
+            
+            document.getElementById('loading-status').innerText = "there's sm more of us to bloom yet 😚...";
+            document.getElementById('next-trigger-btn').classList.remove('visible');
+            document.getElementById('kitten-text').innerText = 'Accept my heart?';
+            document.getElementById('kitten-buttons').style.display = 'flex';
+            document.getElementById('restart-btn').style.display = 'none';
+            document.getElementById('no-btn').innerText = 'No';
+        }
+    </script>
+
+</body>
+</html>
